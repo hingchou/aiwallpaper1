@@ -1,0 +1,577 @@
+{
+  "template": "ai-wallpaper-template-one",
+  "theme": "light",
+  "header": {
+    "brand": {
+      "title": "AI Wallpaper Generator",
+      "logo": {
+        "src": "/logo.png",
+        "alt": "AI Wallpaper Generator"
+      },
+      "url": "/"
+    },
+    "nav": {
+      "items": [
+        {
+          "title": "Pricing",
+          "url": "/#pricing",
+          "icon": "MdPayment"
+        }
+      ]
+    },
+    "buttons": [
+
+    ],
+    "show_sign": true,
+    "show_theme": false,
+    "show_locale": false
+  },
+  "hero": {
+    "title": "AI Wallpaper Generator",
+    "highlight_text": "AI Wallpaper",
+    "description": "Create unique, high-quality wallpapers in seconds using AI. Perfect for phones, computers, and any device.",
+    "announcement": {
+      "label": "New",
+      "title": "🎉 4K Resolution Support",
+      "url": "/#pricing"
+    },
+    "tip": "🎁 Generate your first wallpaper for free",
+    "buttons": [
+      {
+        "title": "Get Started",
+        "icon": "RiFlashlightFill",
+        "url": "/#pricing",
+        "target": "_self",
+        "variant": "default"
+      },
+      {
+        "title": "View Showcase",
+        "icon": "RiImageLine",
+        "url": "/#showcase",
+        "target": "_self",
+        "variant": "outline"
+      }
+    ],
+    "show_happy_users": true,
+    "show_badge": false
+  },
+  "branding": {
+    "title": "ShipAny is built on the shoulders of giants",
+    "items": [
+      {
+        "title": "Next.js",
+        "image": {
+          "src": "/imgs/logos/nextjs.svg",
+          "alt": "Next.js"
+        }
+      },
+      {
+        "title": "React",
+        "image": {
+          "src": "/imgs/logos/react.svg",
+          "alt": "React"
+        }
+      },
+      {
+        "title": "TailwindCSS",
+        "image": {
+          "src": "/imgs/logos/tailwindcss.svg",
+          "alt": "TailwindCSS"
+        }
+      },
+      {
+        "title": "Shadcn/UI",
+        "image": {
+          "src": "/imgs/logos/shadcn.svg",
+          "alt": "Shadcn/UI"
+        }
+      },
+      {
+        "title": "Vercel",
+        "image": {
+          "src": "/imgs/logos/vercel.svg",
+          "alt": "Vercel"
+        }
+      }
+    ]
+  },
+  "introduce": {
+    "name": "introduce",
+    "title": "AI Wallpaper Generator",
+    "label": "Introduction",
+    "description": "Simply enter a text description to generate beautiful wallpapers. Supports various styles and sizes to meet your personalized needs.",
+    "image": {
+      "src": "/imgs/features/1.png"
+    },
+    "items": [
+      {
+        "title": "Easy to Use",
+        "description": "No design skills needed, just enter a text description to generate wallpapers",
+        "icon": "RiMagicFill"
+      },
+      {
+        "title": "Multi-Device Support",
+        "description": "Compatible with phones, tablets, computers, and various device sizes",
+        "icon": "RiDeviceFill"
+      },
+      {
+        "title": "High-Definition Output",
+        "description": "Supports up to 4K resolution wallpaper generation",
+        "icon": "RiImageFill"
+      }
+    ]
+  },
+  "benefit": {
+    "name": "benefit",
+    "title": "Why Choose ShipAny",
+    "label": "Benefits",
+    "description": "Get everything you need to launch your AI startup - from ready-to-use templates to technical support.",
+    "items": [
+      {
+        "title": "Complete Framework",
+        "description": "Built on Next.js with authentication, payments, and AI integration - everything works out of the box.",
+        "icon": "RiNextjsFill",
+        "image": {
+          "src": "/imgs/features/2.png"
+        }
+      },
+      {
+        "title": "Rich Templates Library",
+        "description": "Choose from various AI SaaS templates to kickstart your project - chatbots, image generation, and more.",
+        "icon": "RiClapperboardAiLine",
+        "image": {
+          "src": "/imgs/features/3.png"
+        }
+      },
+      {
+        "title": "Technical Guidance",
+        "description": "Get dedicated support and join our developer community to ensure your successful launch.",
+        "icon": "RiCodeFill",
+        "image": {
+          "src": "/imgs/features/4.png"
+        }
+      }
+    ]
+  },
+  "usage": {
+    "name": "usage",
+    "title": "How to Launch with ShipAny",
+    "description": "Get your AI SaaS startup running in three simple steps:",
+    "image": {
+      "src": "/imgs/features/1.png"
+    },
+    "image_position": "left",
+    "text_align": "center",
+    "items": [
+      {
+        "title": "Get ShipAny",
+        "description": "Buy ShipAny with a one-time payment. Check your email for the code and documentation.",
+        "image": {
+          "src": "/imgs/features/5.png"
+        }
+      },
+      {
+        "title": "Start Your Project",
+        "description": "Read the documentation and clone the code of ShipAny. Start building your AI SaaS startup.",
+        "image": {
+          "src": "/imgs/features/6.png"
+        }
+      },
+      {
+        "title": "Customize Your Project",
+        "description": "Modify the template with your data and contents. Specific AI functionality needs.",
+        "image": {
+          "src": "/imgs/features/7.png"
+        }
+      },
+      {
+        "title": "Deploy to Production",
+        "description": "Deploy your project to production with a few steps and start serving customers immediately.",
+        "image": {
+          "src": "/imgs/features/8.png"
+        }
+      }
+    ]
+  },
+  "feature": {
+    "name": "feature",
+    "title": "Core Features",
+    "description": "Our AI Wallpaper Generator offers a variety of powerful features",
+    "items": [
+      {
+        "title": "Text-to-Wallpaper",
+        "description": "Generate wallpapers that match your imagination through text descriptions",
+        "icon": "RiText"
+      },
+      {
+        "title": "Multiple Art Styles",
+        "description": "Supports realistic, anime, watercolor, oil painting, and many other styles",
+        "icon": "RiPaintBrushLine"
+      },
+      {
+        "title": "Custom Sizes",
+        "description": "Supports various device sizes for perfect fitting",
+        "icon": "RiRulerLine"
+      },
+      {
+        "title": "Batch Generation",
+        "description": "Generate multiple wallpapers in different styles at once",
+        "icon": "RiStackLine"
+      },
+      {
+        "title": "HD Output",
+        "description": "Supports up to 4K resolution wallpaper output",
+        "icon": "RiHdLine"
+      },
+      {
+        "title": "Watermark-Free Download",
+        "description": "Paid users can download wallpapers without watermarks",
+        "icon": "RiDownload2Line"
+      }
+    ]
+  },
+  "showcase": {
+    "name": "showcase",
+    "title": "Wallpaper Showcase",
+    "description": "See beautiful wallpapers created by other users",
+    "items": [
+      {
+        "title": "Nature Landscapes",
+        "description": "Mountains and waters",
+        "url": "#",
+        "target": "_self",
+        "image": {
+          "src": "/imgs/showcases/1.png"
+        }
+      },
+      {
+        "title": "Sci-Fi Worlds",
+        "description": "Future technology",
+        "url": "#",
+        "target": "_self",
+        "image": {
+          "src": "/imgs/showcases/2.png"
+        }
+      },
+      {
+        "title": "Anime Style",
+        "description": "2D art",
+        "url": "#",
+        "target": "_self",
+        "image": {
+          "src": "/imgs/showcases/3.png"
+        }
+      },
+      {
+        "title": "Abstract Art",
+        "description": "Modern design",
+        "url": "#",
+        "target": "_self",
+        "image": {
+          "src": "/imgs/showcases/4.png"
+        }
+      }
+    ]
+  },
+  "stats": {
+    "name": "stats",
+    "label": "Stats",
+    "title": "People Love ShipAny",
+    "description": "for it's easy to use and fast to ship.",
+    "icon": "FaRegHeart",
+    "items": [
+      {
+        "title": "Trusted by",
+        "label": "99+",
+        "description": "Customers"
+      },
+      {
+        "title": "Built in",
+        "label": "20+",
+        "description": "Components"
+      },
+      {
+        "title": "Ship Fast in",
+        "label": "5",
+        "description": "Minutes"
+      }
+    ]
+  },
+  "pricing": {
+    "name": "pricing",
+    "label": "Pricing",
+    "title": "Choose Your Plan",
+    "description": "Flexible pricing plans to meet different needs",
+    "groups": [],
+    "items": [
+      {
+        "title": "Free",
+        "description": "Try basic features",
+        "features_title": "Includes",
+        "features": [
+          "5 free generations",
+          "Standard resolution",
+          "Basic style options",
+          "Watermarked downloads"
+        ],
+        "interval": "monthly",
+        "amount": 0,
+        "cn_amount": 0,
+        "currency": "USD",
+        "price": "Free",
+        "original_price": "",
+        "unit": "",
+        "is_featured": false,
+        "tip": "No credit card required",
+        "button": {
+          "title": "Get Started",
+          "url": "/auth/signin",
+          "icon": "RiFlashlightFill"
+        },
+        "product_id": "free",
+        "product_name": "AI Wallpaper Generator Free Plan",
+        "credits": 5,
+        "valid_months": 0
+      },
+      {
+        "title": "Standard",
+        "description": "Perfect for individuals",
+        "label": "Popular",
+        "features_title": "Includes",
+        "features": [
+          "100 generations per month",
+          "HD resolution",
+          "All style options",
+          "Watermark-free downloads",
+          "Batch generation",
+          "Priority generation"
+        ],
+        "interval": "monthly",
+        "amount": 1900,
+        "cn_amount": 1900,
+        "currency": "USD",
+        "price": "$19",
+        "original_price": "$29",
+        "unit": "month",
+        "is_featured": true,
+        "tip": "Most popular",
+        "button": {
+          "title": "Choose Standard",
+          "url": "/auth/signin",
+          "icon": "RiFlashlightFill"
+        },
+        "product_id": "standard",
+        "product_name": "AI Wallpaper Generator Standard Plan",
+        "credits": 100,
+        "valid_months": 1
+      },
+      {
+        "title": "Professional",
+        "description": "For professional creators",
+        "features_title": "Includes",
+        "features": [
+          "Unlimited generations",
+          "4K Ultra HD resolution",
+          "All advanced features",
+          "Commercial usage rights",
+          "API access",
+          "Priority support"
+        ],
+        "interval": "monthly",
+        "amount": 4900,
+        "cn_amount": 4900,
+        "currency": "USD",
+        "price": "$49",
+        "original_price": "$69",
+        "unit": "month",
+        "is_featured": false,
+        "tip": "Professional choice",
+        "button": {
+          "title": "Choose Professional",
+          "url": "/auth/signin",
+          "icon": "RiFlashlightFill"
+        },
+        "product_id": "pro",
+        "product_name": "AI Wallpaper Generator Professional Plan",
+        "credits": 9999,
+        "valid_months": 1
+      }
+    ]
+  },
+  "testimonial": {
+    "name": "testimonial",
+    "label": "Testimonial",
+    "title": "What Users Say About ShipAny",
+    "description": "Hear from developers and founders who launched their AI startups with ShipAny.",
+    "icon": "GoThumbsup",
+    "items": [
+      {
+        "title": "David Chen",
+        "label": "Founder of AIWallpaper.shop",
+        "description": "ShipAny saved us months of development time. We launched our AI wallpaper business in just 2 days and got our first paying customer within a week!",
+        "image": {
+          "src": "/imgs/users/1.png"
+        }
+      },
+      {
+        "title": "Rachel Kim",
+        "label": "CTO at HeyBeauty.ai",
+        "description": "The pre-built AI infrastructure is a game-changer. We didn't have to worry about architecture - just focused on our AI beauty tech and went live fast.",
+        "image": {
+          "src": "/imgs/users/2.png"
+        }
+      },
+      {
+        "title": "Marcus Thompson",
+        "label": "Solo Developer",
+        "description": "As a solo developer, ShipAny gave me everything I needed - auth, payments, AI integration, and beautiful UI. Launched my SaaS in a weekend!",
+        "image": {
+          "src": "/imgs/users/3.png"
+        }
+      },
+      {
+        "title": "Sofia Garcia",
+        "label": "CEO of Melodisco",
+        "description": "The templates are production-ready and highly customizable. We built our AI music platform in hours instead of months. Incredible time-to-market!",
+        "image": {
+          "src": "/imgs/users/4.png"
+        }
+      },
+      {
+        "title": "James Wilson",
+        "label": "Tech Lead at GPTs.works",
+        "description": "ShipAny's infrastructure is rock-solid. We scaled from 0 to 10k users without touching the backend. Best investment for our AI startup.",
+        "image": {
+          "src": "/imgs/users/5.png"
+        }
+      },
+      {
+        "title": "Anna Zhang",
+        "label": "Startup Founder",
+        "description": "From idea to launch in 3 days! ShipAny's templates and deployment tools made it possible to test our AI business concept incredibly fast.",
+        "image": {
+          "src": "/imgs/users/6.png"
+        }
+      }
+    ]
+  },
+  "faq": {
+    "name": "faq",
+    "label": "FAQ",
+    "title": "Frequently Asked Questions",
+    "description": "Common questions about our AI Wallpaper Generator",
+    "items": [
+      {
+        "title": "How do I use the AI Wallpaper Generator?",
+        "description": "Simply log in to your account, enter a description of the wallpaper you want, select a style and size, then click the generate button. Your wallpaper will be ready to download in seconds."
+      },
+      {
+        "title": "What is the quality of the generated wallpapers?",
+        "description": "Our AI generates high-quality visual wallpapers. The Standard plan supports HD resolution, while the Professional plan supports 4K Ultra HD resolution."
+      },
+      {
+        "title": "Can I use the generated wallpapers commercially?",
+        "description": "Free and Standard plans are for personal use only. For commercial usage, please choose the Professional plan which includes commercial usage rights."
+      }
+    ]
+  },
+  "cta": {
+    "name": "cta",
+    "title": "Start Creating Your Custom Wallpapers Today",
+    "description": "Join thousands of users enjoying the AI wallpaper generation experience",
+    "buttons": [
+      {
+        "title": "Start Free",
+        "url": "/auth/signin",
+        "target": "_self",
+        "icon": "GoArrowUpRight"
+      },
+      {
+        "title": "View Examples",
+        "url": "/#showcase",
+        "target": "_self",
+        "variant": "outline"
+      }
+    ]
+  },
+  "footer": {
+    "name": "footer",
+    "brand": {
+      "title": "AI Wallpaper Generator",
+      "description": "Create high-quality, unique wallpapers using AI technology",
+      "logo": {
+        "src": "/logo.png",
+        "alt": "AI Wallpaper Generator"
+      },
+      "url": "/"
+    },
+    "copyright": "© 2024 AI Wallpaper Generator. All rights reserved.",
+    "nav": {
+      "items": [
+        {
+          "title": "Product",
+          "children": [
+            {
+              "title": "Features",
+              "url": "/#feature",
+              "target": "_self"
+            },
+            {
+              "title": "Pricing",
+              "url": "/#pricing",
+              "target": "_self"
+            },
+            {
+              "title": "Showcase",
+              "url": "/#showcase",
+              "target": "_self"
+            }
+          ]
+        },
+        {
+          "title": "Support",
+          "children": [
+            {
+              "title": "FAQ",
+              "url": "/#faq",
+              "target": "_self"
+            },
+            {
+              "title": "Contact Us",
+              "url": "mailto:support@aiwallpaper.com",
+              "target": "_blank"
+            }
+          ]
+        }
+      ]
+    },
+    "social": {
+      "items": [
+        {
+          "title": "Discord",
+          "icon": "RiDiscordFill",
+          "url": "#",
+          "target": "_blank"
+        },
+        {
+          "title": "Twitter",
+          "icon": "RiTwitterFill",
+          "url": "#",
+          "target": "_blank"
+        }
+      ]
+    },
+    "agreement": {
+      "items": [
+        {
+          "title": "Privacy Policy",
+          "url": "/privacy"
+        },
+        {
+          "title": "Terms of Service",
+          "url": "/terms"
+        }
+      ]
+    }
+  }
+}
