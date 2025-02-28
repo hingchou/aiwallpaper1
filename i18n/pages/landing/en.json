@@ -24,9 +24,7 @@
         }
       ]
     },
-    "buttons": [
-
-    ],
+    "buttons": [],
     "show_sign": true,
     "show_theme": false,
     "show_locale": false
@@ -40,65 +38,9 @@
       "title": "🎉 AI Wallpaper Generator Now with 4K Resolution",
       "url": "/#pricing"
     },
-    "tip": "🎁 Generate your first AI wallpaper for free",
-    "buttons": [
-      {
-        "title": "Generate Wallpapers Now",
-        "icon": "RiFlashlightFill",
-        "url": "/#pricing",
-        "target": "_self",
-        "variant": "default"
-      },
-      {
-        "title": "View AI Wallpapers",
-        "icon": "RiImageLine",
-        "url": "/#showcase",
-        "target": "_self",
-        "variant": "outline"
-      }
-    ],
-    "show_happy_users": true,
+    "buttons": [],
+    "show_happy_users": false,
     "show_badge": false
-  },
-  "branding": {
-    "title": "Our AI Wallpaper Generator is built on cutting-edge technology",
-    "items": [
-      {
-        "title": "Next.js",
-        "image": {
-          "src": "/imgs/logos/nextjs.svg",
-          "alt": "Next.js"
-        }
-      },
-      {
-        "title": "React",
-        "image": {
-          "src": "/imgs/logos/react.svg",
-          "alt": "React"
-        }
-      },
-      {
-        "title": "TailwindCSS",
-        "image": {
-          "src": "/imgs/logos/tailwindcss.svg",
-          "alt": "TailwindCSS"
-        }
-      },
-      {
-        "title": "Shadcn/UI",
-        "image": {
-          "src": "/imgs/logos/shadcn.svg",
-          "alt": "Shadcn/UI"
-        }
-      },
-      {
-        "title": "Vercel",
-        "image": {
-          "src": "/imgs/logos/vercel.svg",
-          "alt": "Vercel"
-        }
-      }
-    ]
   },
   "introduce": {
     "name": "introduce",
@@ -236,6 +178,7 @@
     ]
   },
   "showcase": {
+    "disabled": true,
     "name": "showcase",
     "title": "AI Wallpaper Showcase",
     "description": "See beautiful wallpapers created by our AI wallpaper generator",
@@ -279,6 +222,7 @@
     ]
   },
   "stats": {
+    "disabled": true,
     "name": "stats",
     "label": "Stats",
     "title": "Users Love Our AI Wallpaper Generator",
@@ -404,6 +348,7 @@
     ]
   },
   "testimonial": {
+    "disabled": true,
     "name": "testimonial",
     "label": "Testimonial",
     "title": "What Users Say About Our AI Wallpaper Generator",
@@ -477,22 +422,42 @@
       {
         "title": "Can I use the AI-generated wallpapers commercially?",
         "description": "Wallpapers created with our Free and Standard plans are for personal use only. For commercial usage of AI-generated wallpapers, please choose the Professional plan which includes commercial usage rights."
+      },
+      {
+        "title": "How many wallpapers can I generate with the AI wallpaper generator?",
+        "description": "The number of wallpapers you can generate depends on your plan. The Free plan includes 5 AI wallpaper generations, the Standard plan offers 100 generations per month, and the Professional plan provides unlimited AI wallpaper generations."
+      },
+      {
+        "title": "What devices are compatible with wallpapers from your AI generator?",
+        "description": "Our AI wallpaper generator creates wallpapers compatible with all devices including smartphones (iPhone, Android), tablets, laptops, desktop computers, and smart TVs. You can select the appropriate size for your device when generating your AI wallpaper."
+      },
+      {
+        "title": "Can I customize the style of my AI-generated wallpapers?",
+        "description": "Yes! Our AI wallpaper generator offers multiple artistic styles including realistic, anime, watercolor, oil painting, minimalist, abstract, and many more. You can specify your preferred style when creating your AI wallpaper."
+      },
+      {
+        "title": "Do I need design skills to use the AI wallpaper generator?",
+        "description": "Not at all! Our AI wallpaper generator is designed for everyone. You only need to describe what you want, and our AI technology handles the creative process. No design or artistic skills are required to create beautiful wallpapers."
+      },
+      {
+        "title": "How often can I change my AI-generated wallpapers?",
+        "description": "You can change your wallpapers as often as you like, limited only by the number of generations in your plan. Many users enjoy refreshing their device backgrounds weekly or even daily with new AI-generated wallpapers."
       }
     ]
   },
   "cta": {
     "name": "cta",
-    "title": "Start Creating Your AI Wallpapers Today",
-    "description": "Join thousands of users enjoying our AI wallpaper generator experience",
+    "title": "Transform Your Devices with AI Wallpaper Generator",
+    "description": "Join thousands of users creating stunning, personalized AI wallpapers daily. Our advanced AI wallpaper generator makes creating beautiful, custom wallpapers simple, fast, and enjoyable for any device.",
     "buttons": [
       {
-        "title": "Generate Free Wallpapers",
+        "title": "Create AI Wallpapers Now",
         "url": "/auth/signin",
         "target": "_self",
         "icon": "GoArrowUpRight"
       },
       {
-        "title": "View AI Wallpaper Examples",
+        "title": "Browse AI Wallpaper Gallery",
         "url": "/#showcase",
         "target": "_self",
         "variant": "outline"
