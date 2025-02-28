@@ -31,3 +31,12 @@ Authorization: Bearer {{apiKey}}
   "provider": "openrouter",
   "model": "deepseek/deepseek-r1"
 }
+
+### gen wallpaper
+POST {{baseUrl}}/api/gen-wallpaper
+Content-Type: application/json
+Authorization: Bearer {{apiKey}}
+
+{
+  "description": "a beautiful girl running with 2 cats"
+}
