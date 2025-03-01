@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { Stripe } from "stripe";
 import { handleOrderSession } from "@/types/order";
-import { buffer } from "micro";
 
 // 初始化 Stripe
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
@@ -10,6 +9,10 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 
 // Stripe webhook 密钥
 const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
+
+// 新的 Route Handlers API 配置方式
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
 export async function POST(req: Request) {
   try {
@@ -59,11 +62,4 @@ export async function POST(req: Request) {
       { status: 500 }
     );
   }
-}
-
-// 配置 bodyParser 为 false，以获取原始请求体
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-}; 
+} 
