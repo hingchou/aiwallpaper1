@@ -13,7 +13,7 @@ import Pricing from "@/components/blocks/pricing";
 import Showcase from "@/components/blocks/showcase";
 import Stats from "@/components/blocks/stats";
 import Testimonial from "@/components/blocks/testimonial";
-import Generator from "@/components/generator";
+import Generator from "@/components/Generator";
 import Wallpapers from "@/components/wallpapers";
 import ServerLandingPage from "./ServerLandingPage";
 
@@ -23,7 +23,6 @@ export default function LandingPage({
   params: { locale: string };
 }) {
   const [page, setPage] = useState<any>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -34,21 +33,9 @@ export default function LandingPage({
     fetchData();
   }, [locale]);
 
-  const handleGenerate = async (description: string) => {
-    try {
-      setIsGenerating(true);
-      console.log("Generating wallpaper with description:", description);
-      
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      // Set a random image for demonstration
-      setGeneratedImage("https://picsum.photos/1200/800?random=" + Date.now());
-    } catch (error) {
-      console.error("Error generating wallpaper:", error);
-    } finally {
-      setIsGenerating(false);
-    }
+  const handleGenerate = (description: string, imageUrl: string) => {
+    setGeneratedImage(imageUrl);
+    // 可以在这里添加其他逻辑，如保存到历史记录等
   };
 
   if (!page) return <div>Loading...</div>;
@@ -114,13 +101,7 @@ export default function LandingPage({
       {page.faq && <FAQ section={page.faq} />}
       {page.cta && <CTA section={page.cta} />}
       
-      {isGenerating && (
-        <div className="text-center">
-          <p className="text-lg">Generating your wallpaper...</p>
-        </div>
-      )}
-      
-      {generatedImage && !isGenerating && (
+      {generatedImage && (
         <div className="mt-8 max-w-4xl mx-auto">
           <div className="rounded-xl overflow-hidden shadow-lg">
             <img 

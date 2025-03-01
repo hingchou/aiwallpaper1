@@ -228,3 +228,20 @@ export async function getPaiedOrders(
 
   return data;
 }
+
+export async function findOrderBySessionId(session_id: string): Promise<Order | null> {
+  const supabase = getSupabaseClient();
+  
+  const { data, error } = await supabase
+    .from("orders")
+    .select("*")
+    .eq("stripe_session_id", session_id)
+    .single();
+  
+  if (error) {
+    console.error("Error finding order by session ID:", error);
+    return null;
+  }
+  
+  return data;
+}

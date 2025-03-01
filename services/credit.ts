@@ -11,13 +11,7 @@ import { findUserByUuid } from "@/models/user";
 import { getFirstPaidOrderByUserUuid } from "@/models/order";
 import { getIsoTimestr } from "@/lib/time";
 import { getSnowId } from "@/lib/hash";
-
-export enum CreditsTransType {
-  NewUser = "new_user", // initial credits for new user
-  OrderPay = "order_pay", // user pay for credits
-  SystemAdd = "system_add", // system add credits
-  Ping = "ping", // cost for ping api
-}
+import { CreditsTransType } from "@/types/credit";
 
 export enum CreditsAmount {
   NewUserGet = 10,
@@ -109,28 +103,37 @@ export async function increaseCredits({
   trans_type,
   credits,
   expired_at,
-  order_no,
 }: {
   user_uuid: string;
-  trans_type: string;
+  trans_type: CreditsTransType;
   credits: number;
-  expired_at?: string;
-  order_no?: string;
+  expired_at: Date;
 }) {
   try {
-    const new_credit: Credit = {
-      trans_no: getSnowId(),
-      created_at: getIsoTimestr(),
-      user_uuid: user_uuid,
-      trans_type: trans_type,
-      credits: credits,
-      order_no: order_no || "",
-      expired_at: expired_at || "",
-    };
-    await insertCredit(new_credit);
-  } catch (e) {
-    console.log("increase credits failed: ", e);
-    throw e;
+    // 在这里实现积分增加的逻辑
+    const result = await db.query(
+      `INSERT INTO credits_trans (
+        uuid,
+        user_uuid,
+        trans_type,
+        credits,
+        expired_at,
+        created_at
+      ) VALUES ($1, $2, $3, $4, $5, $6)`,
+      [
+        getUuid(),
+        user_uuid,
+        trans_type,
+        credits,
+        expired_at,
+        new Date(),
+      ]
+    );
+
+    return result;
+  } catch (error) {
+    console.error("Increase credits failed:", error);
+    throw error;
   }
 }
 
@@ -146,8 +149,7 @@ export async function updateCreditForOrder(order: Order) {
       user_uuid: order.user_uuid,
       trans_type: CreditsTransType.OrderPay,
       credits: order.credits,
-      expired_at: order.expired_at,
-      order_no: order.order_no,
+      expired_at: new Date(order.expired_at),
     });
   } catch (e) {
     console.log("update credit for order failed: ", e);

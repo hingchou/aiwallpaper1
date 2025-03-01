@@ -1,14 +1,11 @@
 import "@/app/globals.css";
-
-import { getMessages, getTranslations } from "next-intl/server";
-
-import { AppContextProvider } from "@/contexts/app";
 import { Inter as FontSans } from "next/font/google";
 import { Metadata } from "next";
 import { NextAuthSessionProvider } from "@/auth/session";
-import { NextIntlClientProvider } from "next-intl";
+import { NextIntlClientProvider, useMessages } from "next-intl";
 import { ThemeProvider } from "@/providers/theme";
 import { cn } from "@/lib/utils";
+import { AppContextProvider } from "@/contexts/app";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -20,26 +17,26 @@ export async function generateMetadata({
 }: {
   params: { locale: string };
 }): Promise<Metadata> {
-  const t = await getTranslations();
+  const messages = await import(`@/i18n/messages/${locale}.json`);
 
   return {
     title: {
-      template: `%s | ${t("metadata.title")}`,
-      default: t("metadata.title") || "",
+      template: `%s | ${messages.metadata.title}`,
+      default: messages.metadata.title || "",
     },
-    description: t("metadata.description") || "",
-    keywords: t("metadata.keywords") || "",
+    description: messages.metadata.description || "",
+    keywords: messages.metadata.keywords || "",
   };
 }
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
   params: { locale },
 }: Readonly<{
   children: React.ReactNode;
   params: { locale: string };
 }>) {
-  const messages = await getMessages();
+  const messages = useMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -49,7 +46,7 @@ export default async function RootLayout({
           fontSans.variable
         )}
       >
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <NextAuthSessionProvider>
             <AppContextProvider>
               <ThemeProvider attribute="class" disableTransitionOnChange>

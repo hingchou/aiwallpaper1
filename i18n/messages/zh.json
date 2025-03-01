@@ -112,5 +112,31 @@
       "pending": "已注册，未支付",
       "completed": "已支付"
     }
+  },
+  "title": "AI 壁纸生成器",
+  "description": "使用我们的先进 AI 壁纸生成器，在几秒钟内创建独特、高质量的壁纸。适用于手机、电脑和任何设备。",
+  "pricing": {
+    "month": "月",
+    "year": "年",
+    "free": {
+      "title": "免费版",
+      "description": "试用我们的 AI 壁纸生成器"
+    },
+    "standard": {
+      "title": "标准版",
+      "description": "非常适合壁纸爱好者",
+      "features": {
+        "generations": "每月生成 100 张 AI 壁纸",
+        "resolution": "高清分辨率壁纸",
+        "styles": "为您的 AI 壁纸提供各种风格选项",
+        "watermark": "无水印下载",
+        "batch": "批量生成壁纸",
+        "priority": "优先级生成"
+      }
+    },
+    "professional": {
+      "title": "专业版",
+      "description": "为专业壁纸创作者设计"
+    }
   }
 }

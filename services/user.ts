@@ -1,4 +1,4 @@
-import { CreditsAmount, CreditsTransType } from "./credit";
+import { CreditsAmount, CreditsTransType } from "@/types/credit";
 import { findUserByEmail, findUserByUuid, insertUser } from "@/models/user";
 
 import { User } from "@/types/user";
@@ -14,7 +14,7 @@ export async function saveUser(user: User) {
     if (!existUser) {
       await insertUser(user);
 
-      // increase credits for new user, expire in one year
+      // 增加新用户积分，一年后过期
       await increaseCredits({
         user_uuid: user.uuid || "",
         trans_type: CreditsTransType.NewUser,

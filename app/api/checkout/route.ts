@@ -1,175 +1,167 @@
-import { getUserEmail, getUserUuid } from "@/services/user";
-import { insertOrder, updateOrderSession } from "@/models/order";
-import { respData, respErr } from "@/lib/resp";
-
-import { Order } from "@/types/order";
+import { NextResponse } from "next/server";
+import { auth } from "@/auth";
 import Stripe from "stripe";
-import { findUserByUuid } from "@/models/user";
 import { getSnowId } from "@/lib/hash";
+import { insertOrder } from "@/models/order";
+import { getIsoTimestr } from "@/lib/time";
+
+// 初始化Stripe，确保使用最新的API版本
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
+  apiVersion: '2023-10-16', // 使用支持的API版本
+});
 
 export async function POST(req: Request) {
   try {
-    let {
-      credits,
-      currency,
-      amount,
-      interval,
+    // 验证用户身份
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json(
+        { code: -1, message: "Please sign in first" }, 
+        { status: 401 }
+      );
+    }
+
+    // 获取请求体并记录日志
+    const body = await req.json();
+    console.log("Payment request params:", body);
+
+    // 解构请求参数
+    const {
       product_id,
       product_name,
-      valid_months,
-      cancel_url,
-    } = await req.json();
+      credits,
+      interval,
+      amount,
+      currency = "usd",
+      valid_months = 1,
+    } = body;
 
-    if (!cancel_url) {
-      cancel_url = `${
-        process.env.NEXT_PUBLIC_PAY_CANCEL_URL ||
-        process.env.NEXT_PUBLIC_WEB_URL
-      }`;
-    }
-
-    if (!amount || !interval || !currency || !product_id) {
-      return respErr("invalid params");
-    }
-
-    if (!["year", "month", "one-time"].includes(interval)) {
-      return respErr("invalid interval");
-    }
-
-    const is_subscription = interval === "month" || interval === "year";
-
-    if (interval === "year" && valid_months !== 12) {
-      return respErr("invalid valid_months");
-    }
-
-    if (interval === "month" && valid_months !== 1) {
-      return respErr("invalid valid_months");
-    }
-
-    const user_uuid = await getUserUuid();
-    if (!user_uuid) {
-      return respErr("no auth, please sign-in");
-    }
-
-    let user_email = await getUserEmail();
-    if (!user_email) {
-      const user = await findUserByUuid(user_uuid);
-      if (user) {
-        user_email = user.email;
-      }
-    }
-    if (!user_email) {
-      return respErr("invalid user");
-    }
-
-    const order_no = getSnowId();
-
-    const currentDate = new Date();
-    const created_at = currentDate.toISOString();
-
-    let expired_at = "";
-
-    const timePeriod = new Date(currentDate);
-    timePeriod.setMonth(currentDate.getMonth() + valid_months);
-
-    const timePeriodMillis = timePeriod.getTime();
-    let delayTimeMillis = 0;
-
-    // subscription
-    if (is_subscription) {
-      delayTimeMillis = 24 * 60 * 60 * 1000; // delay 24 hours expired
-    }
-
-    const newTimeMillis = timePeriodMillis + delayTimeMillis;
-    const newDate = new Date(newTimeMillis);
-
-    expired_at = newDate.toISOString();
-
-    const order: Order = {
-      order_no: order_no,
-      created_at: created_at,
-      user_uuid: user_uuid,
-      user_email: user_email,
-      amount: amount,
-      interval: interval,
-      expired_at: expired_at,
-      status: "created",
+    // 详细的参数验证与日志
+    console.log("Parameter validation:", {
+      product_id: !!product_id, 
+      product_name: !!product_name, 
+      amount: !!amount,
       credits: credits,
-      currency: currency,
-      product_id: product_id,
-      product_name: product_name,
-      valid_months: valid_months,
-    };
-    await insertOrder(order);
+      interval: interval,
+      currency: currency
+    });
 
-    const stripe = new Stripe(process.env.STRIPE_PRIVATE_KEY || "");
+    if (!product_id || !product_name || amount === undefined || amount === null) {
+      return NextResponse.json(
+        { 
+          code: -1, 
+          message: "Missing required parameters", 
+          missing: {
+            product_id: !product_id,
+            product_name: !product_name,
+            amount: amount === undefined || amount === null
+          }
+        },
+        { status: 400 }
+      );
+    }
 
-    let options: Stripe.Checkout.SessionCreateParams = {
-      payment_method_types: ["card"],
-      line_items: [
-        {
+    // 创建订单号
+    const order_no = getSnowId();
+    const created_at = getIsoTimestr();
+
+    // 计算订阅过期时间
+    const expired_at = new Date();
+    expired_at.setMonth(expired_at.getMonth() + valid_months);
+
+    try {
+      // Create a Stripe checkout session with proper error handling
+      console.log("Creating Stripe checkout session with:", {
+        mode: "payment",
+        payment_method_types: ["card"],
+        line_items: [{
           price_data: {
             currency: currency,
             product_data: {
               name: product_name,
+              description: `${credits} credits for AI wallpaper generation`,
             },
-            unit_amount: amount,
-            recurring: is_subscription
-              ? {
-                  interval: interval,
-                }
-              : undefined,
+            unit_amount: parseInt(amount.toString()), // Ensure integer
           },
           quantity: 1,
+        }],
+        success_url: `${process.env.NEXT_PUBLIC_WEB_URL}/${session.user.locale || 'en'}/pay-success/{CHECKOUT_SESSION_ID}`,
+        cancel_url: `${process.env.NEXT_PUBLIC_WEB_URL}/#pricing`,
+        metadata: { order_no },
+        customer_email: session.user.email,
+      });
+      
+      const checkoutSession = await stripe.checkout.sessions.create({
+        mode: "payment",
+        payment_method_types: ["card"],
+        line_items: [
+          {
+            price_data: {
+              currency: currency,
+              product_data: {
+                name: product_name,
+                description: `${credits} credits for AI wallpaper generation`,
+              },
+              unit_amount: parseInt(amount.toString()), // Ensure integer
+            },
+            quantity: 1,
+          },
+        ],
+        success_url: `${process.env.NEXT_PUBLIC_WEB_URL}/${session.user.locale || 'en'}/pay-success/{CHECKOUT_SESSION_ID}`,
+        cancel_url: `${process.env.NEXT_PUBLIC_WEB_URL}/#pricing`,
+        metadata: {
+          order_no,
         },
-      ],
-      allow_promotion_codes: true,
-      metadata: {
-        project: process.env.NEXT_PUBLIC_PROJECT_NAME || "",
-        product_name: product_name,
-        order_no: order_no.toString(),
-        user_email: user_email,
-        credits: credits,
-        user_uuid: user_uuid,
-      },
-      mode: is_subscription ? "subscription" : "payment",
-      success_url: `${process.env.NEXT_PUBLIC_WEB_URL}/pay-success/{CHECKOUT_SESSION_ID}`,
-      cancel_url: cancel_url,
-    };
+        customer_email: session.user.email,
+      });
 
-    if (user_email) {
-      options.customer_email = user_email;
-    }
+      console.log("Stripe session created:", checkoutSession.id);
 
-    if (is_subscription) {
-      options.subscription_data = {
-        metadata: options.metadata,
-      };
-    }
+      // 在数据库中保存订单信息
+      await insertOrder({
+        order_no,
+        created_at,
+        user_uuid: session.user.uuid || "",
+        user_email: session.user.email || "",
+        amount,
+        interval,
+        expired_at: expired_at.toISOString(),
+        status: "created",
+        stripe_session_id: checkoutSession.id,
+        credits,
+        currency,
+        product_id,
+        product_name,
+        valid_months,
+      });
 
-    if (currency === "cny") {
-      options.payment_method_types = ["wechat_pay", "alipay", "card"];
-      options.payment_method_options = {
-        wechat_pay: {
-          client: "web",
+      // 返回成功响应
+      return NextResponse.json({
+        code: 0,
+        data: {
+          public_key: process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY,
+          session_id: checkoutSession.id,
         },
-        alipay: {},
-      };
+      });
+    } catch (stripeError: any) {
+      // 处理Stripe特定错误
+      console.error("Stripe error:", stripeError);
+      return NextResponse.json(
+        { 
+          code: -1, 
+          message: stripeError.message || "Payment processing failed",
+          error_type: stripeError.type,
+          error_detail: stripeError.raw || stripeError
+        },
+        { status: 500 }
+      );
     }
-
-    const order_detail = JSON.stringify(options);
-
-    const session = await stripe.checkout.sessions.create(options);
-
-    const stripe_session_id = session.id;
-    await updateOrderSession(order_no, stripe_session_id, order_detail);
-
-    return respData({
-      public_key: process.env.STRIPE_PUBLIC_KEY,
-      order_no: order_no,
-      session_id: stripe_session_id,
-    });
-  } catch (e: any) {
-    console.log("checkout failed: ", e);
-    return respErr("checkout failed: " + e.message);
+  } catch (error: any) {
+    // 处理一般服务器错误
+    console.error("Server error:", error);
+    return NextResponse.json(
+      { code: -1, message: error.message || "Payment processing failed" },
+      { status: 500 }
+    );
   }
 }

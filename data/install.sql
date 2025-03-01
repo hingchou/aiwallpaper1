@@ -93,3 +93,29 @@ create table affiliates (
     reward_percent INT NOT NULL default 0,
     reward_amount INT NOT NULL default 0
 );
+
+CREATE TABLE wallpapers (
+  id SERIAL PRIMARY KEY,
+  uuid VARCHAR(255) UNIQUE NOT NULL,
+  user_uuid VARCHAR(255),
+  created_at timestamptz,
+  img_description TEXT,
+  img_url VARCHAR(255),
+  status VARCHAR(50)
+);
+
+-- 积分交易表
+CREATE TABLE IF NOT EXISTS credits_trans (
+  id SERIAL PRIMARY KEY,
+  uuid VARCHAR(255) UNIQUE NOT NULL,
+  user_uuid VARCHAR(255) NOT NULL,
+  trans_type VARCHAR(50) NOT NULL,
+  credits INTEGER NOT NULL,
+  expired_at TIMESTAMP WITH TIME ZONE,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 创建索引
+CREATE INDEX IF NOT EXISTS credits_trans_user_uuid_idx ON credits_trans(user_uuid);
+CREATE INDEX IF NOT EXISTS credits_trans_created_at_idx ON credits_trans(created_at);

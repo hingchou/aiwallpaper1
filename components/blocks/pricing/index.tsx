@@ -12,6 +12,61 @@ import { Label } from "@/components/ui/label";
 import { loadStripe } from "@stripe/stripe-js";
 import { toast } from "sonner";
 import { useAppContext } from "@/contexts/app";
+import { Card } from "@/components/ui/card";
+import { OrderInterval, PricingPlan } from "@/types/pricing";
+import { useTranslations } from "next-intl";
+
+const pricingPlans: PricingPlan[] = [
+  {
+    id: "free",
+    name: "Free",
+    description: "Try our AI wallpaper generator",
+    price: 0,
+    interval: OrderInterval.Monthly,
+    credits: 5,
+    features: [
+      "5 free AI wallpaper generations",
+      "Standard resolution wallpapers",
+      "Basic style options",
+      "Watermarked downloads",
+    ],
+  },
+  {
+    id: "standard",
+    name: "Standard",
+    description: "Perfect for wallpaper enthusiasts",
+    price: 19,
+    originalPrice: 29,
+    interval: OrderInterval.Monthly,
+    credits: 100,
+    features: [
+      "100 AI wallpaper generations per month",
+      "HD resolution wallpapers",
+      "All style options for your AI wallpapers",
+      "Watermark-free downloads",
+      "Batch wallpaper generation",
+      "Priority generation",
+    ],
+    popular: true,
+  },
+  {
+    id: "professional",
+    name: "Professional",
+    description: "For professional wallpaper creators",
+    price: 49,
+    originalPrice: 69,
+    interval: OrderInterval.Monthly,
+    credits: -1, // unlimited
+    features: [
+      "Unlimited AI wallpaper generations",
+      "4K Ultra HD resolution wallpapers",
+      "All advanced AI features",
+      "Commercial usage rights for your wallpapers",
+      "AI wallpaper generator API access",
+      "Priority support",
+    ],
+  },
+];
 
 export default function Pricing({ pricing }: { pricing: PricingType }) {
   if (pricing.disabled) {
@@ -19,31 +74,36 @@ export default function Pricing({ pricing }: { pricing: PricingType }) {
   }
 
   const { user, setShowSignModal } = useAppContext();
+  const t = useTranslations();
 
   const [group, setGroup] = useState(pricing.groups?.[0]?.name);
   const [isLoading, setIsLoading] = useState(false);
   const [productId, setProductId] = useState<string | null>(null);
 
-  const handleCheckout = async (item: PricingItem, cn_pay: boolean = false) => {
+  const handleChoosePlan = async (item: PricingItem) => {
     try {
       if (!user) {
         setShowSignModal(true);
         return;
       }
 
+      setIsLoading(true);
+      setProductId(item.product_id || item.title);
+      
+      const price = typeof item.price === 'number' ? item.price : 0;
+      
       const params = {
-        product_id: item.product_id,
-        product_name: item.product_name,
-        credits: item.credits,
-        interval: item.interval,
-        amount: cn_pay ? item.cn_amount : item.amount,
-        currency: cn_pay ? "cny" : item.currency,
-        valid_months: item.valid_months,
+        product_id: item.product_id || `wallpaper_${item.title.toLowerCase().replace(/\s+/g, '_')}`,
+        product_name: item.title || "AI Wallpaper Plan",
+        credits: item.credits || (price === 0 ? 5 : (price === 19 ? 100 : 500)),
+        interval: "month",
+        amount: Math.round(price * 100),
+        currency: "usd",
+        valid_months: 1,
       };
 
-      setIsLoading(true);
-      setProductId(item.product_id);
-
+      console.log("Payment params:", params);
+      
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: {
@@ -52,49 +112,45 @@ export default function Pricing({ pricing }: { pricing: PricingType }) {
         body: JSON.stringify(params),
       });
 
-      if (response.status === 401) {
-        setIsLoading(false);
-        setProductId(null);
+      console.log("Server response status:", response.status);
+      
+      const responseData = await response.json();
+      console.log("Server response data:", responseData);
 
-        setShowSignModal(true);
-        return;
+      if (!response.ok) {
+        throw new Error(responseData.message || `HTTP error! status: ${response.status}`);
       }
 
-      const { code, message, data } = await response.json();
-      if (code !== 0) {
-        toast.error(message);
-        return;
+      if (responseData.code !== 0 || !responseData.data) {
+        throw new Error(responseData.message || "Checkout failed");
       }
 
-      const { public_key, session_id } = data;
+      const { public_key, session_id } = responseData.data;
+
+      if (!public_key || !session_id) {
+        throw new Error("Invalid payment session");
+      }
 
       const stripe = await loadStripe(public_key);
       if (!stripe) {
-        toast.error("checkout failed");
-        return;
+        throw new Error("Failed to initialize payment system");
       }
 
-      const result = await stripe.redirectToCheckout({
+      await stripe.redirectToCheckout({
         sessionId: session_id,
       });
-
-      if (result.error) {
-        toast.error(result.error.message);
-      }
-    } catch (e) {
-      console.log("checkout failed: ", e);
-
-      toast.error("checkout failed");
+    } catch (error: any) {
+      console.error("Payment error:", error);
+      toast.error(error?.message || "Payment system error");
     } finally {
       setIsLoading(false);
-      setProductId(null);
     }
   };
 
   useEffect(() => {
-    if (pricing.items) {
-      setGroup(pricing.items[0].group);
-      setProductId(pricing.items[0].product_id);
+    if (pricing.items && pricing.items.length > 0) {
+      setGroup(pricing.items[0].group || '');
+      setProductId(pricing.items[0].product_id || null);
       setIsLoading(false);
     }
   }, [pricing.items]);
@@ -151,141 +207,75 @@ export default function Pricing({ pricing }: { pricing: PricingType }) {
               </RadioGroup>
             </div>
           )}
-          <div
-            className={`md:min-w-96 mt-0 grid gap-6 md:grid-cols-${
-              pricing.items?.filter(
-                (item) => !item.group || item.group === group
-              )?.length
-            }`}
-          >
+          <div className="grid gap-6 md:grid-cols-3">
             {pricing.items?.map((item, index) => {
               if (item.group && item.group !== group) {
                 return null;
               }
 
               return (
-                <div
-                  key={index}
-                  className={`rounded-lg p-6 ${
-                    item.is_featured
-                      ? "border-primary border-2 bg-card text-card-foreground"
-                      : "border-muted border"
-                  }`}
-                >
-                  <div className="flex h-full flex-col justify-between gap-5">
-                    <div>
-                      <div className="flex items-center gap-2 mb-4">
-                        {item.title && (
-                          <h3 className="text-xl font-semibold">
-                            {item.title}
-                          </h3>
-                        )}
-                        <div className="flex-1"></div>
-                        {item.label && (
-                          <Badge
-                            variant="outline"
-                            className="border-primary bg-primary px-1.5 text-primary-foreground"
-                          >
-                            {item.label}
-                          </Badge>
-                        )}
-                      </div>
-                      <div className="flex items-end gap-2 mb-4">
-                        {item.original_price && (
-                          <span className="text-xl text-muted-foreground font-semibold line-through">
-                            {item.original_price}
-                          </span>
-                        )}
-                        {item.price && (
-                          <span className="text-5xl font-semibold">
-                            {item.price}
-                          </span>
-                        )}
-                        {item.unit && (
-                          <span className="block font-semibold">
-                            {item.unit}
-                          </span>
-                        )}
-                      </div>
-                      {item.description && (
-                        <p className="text-muted-foreground">
-                          {item.description}
-                        </p>
-                      )}
-                      {item.features_title && (
-                        <p className="mb-3 mt-6 font-semibold">
-                          {item.features_title}
-                        </p>
-                      )}
-                      {item.features && (
-                        <ul className="flex flex-col gap-3">
-                          {item.features.map((feature, fi) => {
-                            return (
-                              <li className="flex gap-2" key={`feature-${fi}`}>
-                                <Check className="mt-1 size-4 shrink-0" />
-                                {feature}
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
+                <Card key={index} className="relative p-6 flex flex-col">
+                  {item.popular && (
+                    <div className="absolute top-0 right-0 px-3 py-1 text-sm text-white transform translate-y-0 bg-purple-600 rounded-bl-lg rounded-tr-lg">
+                      Popular
                     </div>
-                    <div className="flex flex-col gap-2">
-                      {item.cn_amount && item.cn_amount > 0 ? (
-                        <div className="flex items-center gap-x-2 mt-2">
-                          <span className="text-sm">人民币支付 👉</span>
-                          <div
-                            className="inline-block p-2 hover:cursor-pointer hover:bg-base-200 rounded-md"
-                            onClick={() => {
-                              if (isLoading) {
-                                return;
-                              }
-                              handleCheckout(item, true);
-                            }}
-                          >
-                            <img
-                              src="/imgs/cnpay.png"
-                              alt="cnpay"
-                              className="w-20 h-10 rounded-lg"
-                            />
-                          </div>
-                        </div>
-                      ) : null}
-                      {item.button && (
-                        <Button
-                          className="w-full flex items-center justify-center gap-2 font-semibold"
-                          disabled={isLoading}
-                          onClick={() => {
-                            if (isLoading) {
-                              return;
-                            }
-                            handleCheckout(item);
-                          }}
-                        >
-                          {(!isLoading ||
-                            (isLoading && productId !== item.product_id)) && (
-                            <p>{item.button.title}</p>
-                          )}
-
-                          {isLoading && productId === item.product_id && (
-                            <p>{item.button.title}</p>
-                          )}
-                          {isLoading && productId === item.product_id && (
-                            <Loader className="mr-2 h-4 w-4 animate-spin" />
-                          )}
-                          {item.button.icon && (
-                            <Icon name={item.button.icon} className="size-4" />
-                          )}
-                        </Button>
+                  )}
+                  <div className="mb-4">
+                    <h3 className="text-2xl font-bold">{item.title}</h3>
+                    <p className="text-gray-500">{item.description}</p>
+                  </div>
+                  <div className="mb-4">
+                    <div className="flex items-baseline">
+                      {item.original_price && (
+                        <span className="text-xl line-through text-gray-500 mr-2">
+                          ${item.original_price.toString().replace('$', '')}
+                        </span>
                       )}
-                      {item.tip && (
-                        <p className="text-muted-foreground text-sm mt-2">
-                          {item.tip}
-                        </p>
-                      )}
+                      <span className="text-4xl font-bold">
+                        {item.price === 0 
+                          ? "Free" 
+                          : `$${item.price.toString().replace('$', '')}`}
+                      </span>
+                      <span className="ml-1 text-gray-500">
+                        /{t('pricing.month')}
+                      </span>
                     </div>
                   </div>
-                </div>
+                  <ul className="mb-6 space-y-2 flex-grow">
+                    {item.features.map((feature, index) => (
+                      <li key={index} className="flex items-center">
+                        <svg
+                          className="w-4 h-4 mr-2 text-green-500"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button
+                    onClick={() => handleChoosePlan(item)}
+                    disabled={isLoading && productId === item.product_id}
+                    className="w-full bg-purple-600 hover:bg-purple-700 text-white h-12"
+                  >
+                    {isLoading && productId === item.product_id ? (
+                      <div className="flex items-center justify-center">
+                        <Loader className="mr-2 h-4 w-4 animate-spin" />
+                        Processing...
+                      </div>
+                    ) : (
+                      `Choose ${item.title}`
+                    )}
+                  </Button>
+                </Card>
               );
             })}
           </div>

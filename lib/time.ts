@@ -14,10 +14,8 @@ export const getMillisecond = () => {
   return time;
 };
 
-export const getOneYearLaterTimestr = () => {
-  const currentDate = new Date();
-  const oneYearLater = new Date(currentDate);
-  oneYearLater.setFullYear(currentDate.getFullYear() + 1);
-
-  return oneYearLater.toISOString();
-};
+export function getOneYearLaterTimestr(): Date {
+  const date = new Date();
+  date.setFullYear(date.getFullYear() + 1);
+  return date;
+}

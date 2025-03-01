@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "AI Wallpaper Generator",
-    "description": "AI Wallpaper Generator",
+    "description": "Create unique, high-quality wallpapers in seconds using our advanced AI wallpaper generator. Perfect for phones, computers, and any device.",
     "keywords": "AI Wallpaper Generator"
   },
   "user": {
@@ -111,6 +111,22 @@
       "reward_amount": "Reward Amount",
       "pending": "Pending",
       "completed": "Completed"
+    }
+  },
+  "pricing": {
+    "month": "month",
+    "year": "year",
+    "free": {
+      "title": "Free",
+      "description": "Try our AI wallpaper generator"
+    },
+    "standard": {
+      "title": "Standard",
+      "description": "Perfect for wallpaper enthusiasts"
+    },
+    "professional": {
+      "title": "Professional",
+      "description": "For professional wallpaper creators"
     }
   }
 }
