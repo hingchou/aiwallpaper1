@@ -16,6 +16,7 @@ import Testimonial from "@/components/blocks/testimonial";
 import Generator from "@/components/Generator";
 import Wallpapers from "@/components/wallpapers";
 import ServerLandingPage from "./ServerLandingPage";
+import HomeBlogClient from "./HomeBlogClient";
 
 export default function LandingPage({
   params: { locale },
@@ -38,7 +39,12 @@ export default function LandingPage({
     // 可以在这里添加其他逻辑，如保存到历史记录等
   };
 
-  if (!page) return <div>Loading...</div>;
+  if (!page)
+    return (
+      <>
+        <HomeBlogClient locale={locale} />
+      </>
+    );
 
   // 示例壁纸数据
   const wallpapers = [
@@ -99,6 +105,7 @@ export default function LandingPage({
       {page.pricing && <Pricing pricing={page.pricing} />}
       {page.testimonial && <Testimonial section={page.testimonial} />}
       {page.faq && <FAQ section={page.faq} />}
+      <HomeBlogClient locale={locale} />
       {page.cta && <CTA section={page.cta} />}
       
       {generatedImage && (

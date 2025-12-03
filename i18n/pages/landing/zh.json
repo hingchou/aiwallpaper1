@@ -1,12 +1,12 @@
 {
-  "template": "shipany-template-one",
+  "template": "ai-wallpaper-template-one",
   "theme": "light",
   "header": {
     "brand": {
-      "title": "ShipAny",
+      "title": "AI壁纸工坊",
       "logo": {
         "src": "/logo.png",
-        "alt": "ShipAny"
+        "alt": "AI壁纸工坊"
       },
       "url": "/zh"
     },
@@ -47,11 +47,11 @@
     },
     "buttons": [
       {
-        "title": "获取 ShipAny",
-        "url": "https://shipany.ai",
-        "target": "_blank",
+        "title": "开始制作 AI 壁纸",
+        "url": "/zh/posts",
+        "target": "_self",
         "variant": "link",
-        "icon": "RiArrowRightUpLine"
+        "icon": "RiFlashlightFill"
       }
     ],
     "show_sign": true,
@@ -59,9 +59,9 @@
     "show_locale": true
   },
   "hero": {
-    "title": "几小时内快速构建 AI 创业项目，而不是几天",
-    "highlight_text": "Ship Any",
-    "description": "ShipAny 是一个用于构建 AI SaaS 创业项目的 NextJS 模板。<br/>通过丰富的模板和组件快速启动。",
+    "title": "几秒生成高质量 AI 壁纸",
+    "highlight_text": "AI壁纸工坊",
+    "description": "专业AI生成壁纸平台：支持多风格、多尺寸与4K高清输出。手机与桌面壁纸一键生成，立即开始你的 AI 艺术创作。",
     "announcement": {
       "label": "2025",
       "title": "🎉 新年快乐",
@@ -88,7 +88,7 @@
     "show_badge": false
   },
   "branding": {
-    "title": "ShipAny 建立在巨人的肩膀上",
+    "title": "AI壁纸工坊建立在巨人的肩膀上",
     "items": [
       {
         "title": "Next.js",
@@ -129,9 +129,9 @@
   },
   "introduce": {
     "name": "introduce",
-    "title": "什么是 ShipAny",
+    "title": "什么是 AI壁纸工坊",
     "label": "介绍",
-    "description": "ShipAny 是一个用于构建 AI SaaS 创业项目的 NextJS 模板，内置多种模板和组件。",
+    "description": "AI壁纸工坊是一个专业 AI 壁纸生成平台。输入文字描述或参考图，即可生成不同风格与尺寸的高质量壁纸。",
     "image": {
       "src": "/imgs/features/1.png"
     },
@@ -155,9 +155,9 @@
   },
   "benefit": {
     "name": "benefit",
-    "title": "为什么选择 ShipAny",
+    "title": "为什么选择 AI壁纸工坊",
     "label": "优势",
-    "description": "获取启动 AI 创业所需的一切 - 从即用型模板到技术支持。",
+    "description": "获取壁纸创作所需的一切——从多风格生成到4K高清导出与批量生成。",
     "items": [
       {
         "title": "完整框架",
@@ -187,8 +187,8 @@
   },
   "usage": {
     "name": "usage",
-    "title": "如何使用 ShipAny 启动项目",
-    "description": "通过三个简单步骤启动您的 AI SaaS 创业项目：",
+    "title": "如何使用 AI壁纸工坊生成壁纸",
+    "description": "三步快速生成个性化 AI 壁纸：",
     "image": {
       "src": "/imgs/features/1.png"
     },
@@ -196,39 +196,26 @@
     "text_align": "center",
     "items": [
       {
-        "title": "获取 ShipAny",
-        "description": "一次性付款购买 ShipAny。查收邮件获取代码和文档。",
-        "image": {
-          "src": "/imgs/features/5.png"
-        }
+        "title": "描述你的壁纸",
+        "description": "输入你想要的壁纸主题、风格与构图（或上传参考图）。",
+        "image": { "src": "/imgs/features/5.png" }
       },
       {
-        "title": "开始您的项目",
-        "description": "阅读文档并克隆 ShipAny 代码。开始构建您的 AI SaaS 创业项目。",
-        "image": {
-          "src": "/imgs/features/6.png"
-        }
+        "title": "选择风格与尺寸",
+        "description": "选择设备尺寸（手机/桌面）与艺术风格（极简/赛博/动漫/风景等）。",
+        "image": { "src": "/imgs/features/6.png" }
       },
       {
-        "title": "定制您的项目",
-        "description": "使用您的数据和内容修改模板。满足特定的 AI 功能需求。",
-        "image": {
-          "src": "/imgs/features/7.png"
-        }
-      },
-      {
-        "title": "部署到生产环境",
-        "description": "通过几个步骤将项目部署到生产环境，立即开始服务客户。",
-        "image": {
-          "src": "/imgs/features/8.png"
-        }
+        "title": "生成与下载",
+        "description": "AI生成壁纸后进行高清导出或批量下载，应用到你的设备。",
+        "image": { "src": "/imgs/features/7.png" }
       }
     ]
   },
   "feature": {
     "name": "feature",
-    "title": "ShipAny 核心功能",
-    "description": "快速高效启动 AI SaaS 创业所需的一切。",
+    "title": "平台核心功能",
+    "description": "快速生成高质量 AI 壁纸所需的一切。",
     "items": [
       {
         "title": "Next.js 模板",
@@ -264,8 +251,8 @@
   },
   "showcase": {
     "name": "showcase",
-    "title": "使用 ShipAny 构建的 AI SaaS 创业项目",
-    "description": "易于使用，快速发布。",
+    "title": "AI 壁纸示例作品",
+    "description": "示例作品展示不同风格的 AI 生成壁纸。",
     "items": [
       {
         "title": "ThinkAny",
@@ -353,8 +340,8 @@
   "stats": {
     "name": "stats",
     "label": "统计",
-    "title": "用户喜爱 ShipAny",
-    "description": "因为它易于使用且快速发布。",
+    "title": "用户喜爱 AI壁纸工坊",
+    "description": "因为它简单易用且生成效果出色。",
     "icon": "FaRegHeart",
     "items": [
       {
@@ -378,12 +365,12 @@
     "name": "pricing",
     "label": "定价",
     "title": "定价",
-    "description": "获取 ShipAny 的所有功能，快速启动您的 AI SaaS 创业项目。",
+    "description": "选择适合你的壁纸创作套餐，享受高清与批量生成。",
     "groups": [],
     "items": [
       {
         "title": "入门版",
-        "description": "开始您的第一个 SaaS 创业项目。",
+        "description": "开始你的 AI 壁纸创作。",
         "features_title": "包含",
         "features": [
           "100 积分，有效期 1 个月",
@@ -404,18 +391,18 @@
         "is_featured": false,
         "tip": "一次付费，无限项目！",
         "button": {
-          "title": "获取 ShipAny",
+          "title": "开始创作",
           "url": "/#pricing",
           "icon": "RiFlashlightFill"
         },
         "product_id": "starter",
-        "product_name": "ShipAny 模板入门版",
+        "product_name": "AI壁纸工坊 入门版",
         "credits": 100,
         "valid_months": 1
       },
       {
         "title": "标准版",
-        "description": "快速启动您的 SaaS 创业项目。",
+        "description": "快速生成高清壁纸与批量创作。",
         "label": "热门",
         "features_title": "包含入门版所有功能，另加",
         "features": [
@@ -438,18 +425,18 @@
         "is_featured": true,
         "tip": "一次付费，无限项目！",
         "button": {
-          "title": "获取 ShipAny",
+          "title": "选择标准版",
           "url": "/#pricing",
           "icon": "RiFlashlightFill"
         },
         "product_id": "standard",
-        "product_name": "ShipAny 模板标准版",
+        "product_name": "AI壁纸工坊 标准版",
         "credits": 200,
         "valid_months": 3
       },
       {
         "title": "高级版",
-        "description": "构建任何 AI SaaS 创业项目。",
+        "description": "4K超清、无限创作与高级功能。",
         "features_title": "包含标准版所有功能，另加",
         "features": [
           "300 积分，有效期 1 年",
@@ -470,12 +457,12 @@
         "is_featured": false,
         "tip": "一次付费，无限项目！",
         "button": {
-          "title": "获取 ShipAny",
+          "title": "选择高级版",
           "url": "/#pricing",
           "icon": "RiFlashlightFill"
         },
         "product_id": "premium",
-        "product_name": "ShipAny 模板高级版",
+        "product_name": "AI壁纸工坊 高级版",
         "credits": 300,
         "valid_months": 12
       }
@@ -484,14 +471,14 @@
   "testimonial": {
     "name": "testimonial",
     "label": "用户评价",
-    "title": "用户如何评价 ShipAny",
-    "description": "听听使用 ShipAny 启动 AI 创业项目的开发者和创始人怎么说。",
+    "title": "用户如何评价 AI壁纸工坊",
+    "description": "听听使用 AI壁纸工坊 生成高清壁纸的用户怎么说。",
     "icon": "GoThumbsup",
     "items": [
       {
         "title": "陈大卫",
         "label": "AIWallpaper.shop 创始人",
-        "description": "ShipAny 为我们节省了数月的开发时间。我们仅用 2 天就启动了 AI 壁纸业务，一周内就获得了第一个付费客户！",
+        "description": "AI壁纸工坊让我们在两天内完成壁纸生成流程，快速上线并获得付费用户。",
         "image": {
           "src": "/imgs/users/1.png"
         }
@@ -499,7 +486,7 @@
       {
         "title": "金瑞秋",
         "label": "HeyBeauty.ai 技术总监",
-        "description": "预构建的 AI 基础设施是一个游戏规则改变者。我们无需担心架构 - 只需专注于 AI 美容技术并快速上线。",
+        "description": "平台的生成质量与易用性非常出色，我们专注内容创作即可快速发布。",
         "image": {
           "src": "/imgs/users/2.png"
         }
@@ -507,7 +494,7 @@
       {
         "title": "马库斯",
         "label": "独立开发者",
-        "description": "作为独立开发者，ShipAny 给了我所需的一切 - 身份验证、支付、AI 集成和漂亮的 UI。一个周末就启动了我的 SaaS！",
+        "description": "作为独立创作者，我用 AI壁纸工坊 一个周末就产出了整套壁纸合集。",
         "image": {
           "src": "/imgs/users/3.png"
         }
@@ -515,7 +502,7 @@
       {
         "title": "索菲亚",
         "label": "Melodisco CEO",
-        "description": "这些模板可直接用于生产且高度可定制。我们用几小时而不是几个月就建立了 AI 音乐平台。上市时间令人难以置信！",
+        "description": "生成流程高效，风格统一，几小时就能构建出完整壁纸系列。",
         "image": {
           "src": "/imgs/users/4.png"
         }
@@ -523,7 +510,7 @@
       {
         "title": "詹姆斯",
         "label": "GPTs.works 技术主管",
-        "description": "ShipAny 的基础设施非常稳固。我们从 0 扩展到 1 万用户都没碰后端。这是我们 AI 创业最好的投资。",
+        "description": "平台稳定高效，我们轻松扩展到万级用户浏览与下载。",
         "image": {
           "src": "/imgs/users/5.png"
         }
@@ -531,7 +518,7 @@
       {
         "title": "张安娜",
         "label": "创业者",
-        "description": "从想法到上线只用了 3 天！ShipAny 的模板和部署工具让我们能够以令人难以置信的速度测试 AI 业务概念。",
+        "description": "从概念到发布只用了 3 天！AI壁纸工坊让我们快速测试与上线。",
         "image": {
           "src": "/imgs/users/6.png"
         }
@@ -541,50 +528,50 @@
   "faq": {
     "name": "faq",
     "label": "常见问题",
-    "title": "关于 ShipAny 的常见问题",
+    "title": "关于 AI壁纸工坊 的常见问题",
     "description": "还有其他问题？通过 Discord 或电子邮件联系我们。",
     "items": [
       {
-        "title": "ShipAny 究竟是什么，它是如何工作的？",
-        "description": "ShipAny 是一个专门为构建 AI SaaS 创业项目设计的综合性 NextJS 模板。它提供即用型模板、基础设施设置和部署工具，帮助您在几小时内而不是几天内启动 AI 业务。"
+        "title": "AI壁纸工坊是什么，它如何工作？",
+        "description": "AI壁纸工坊是一个专业的 AI 壁纸生成平台。输入文字描述（Prompt）或上传参考图，选择风格与尺寸，平台即可生成高清壁纸。"
       },
       {
-        "title": "使用 ShipAny 需要高级技术技能吗？",
-        "description": "虽然基本的编程知识会有帮助，但 ShipAny 设计得非常开发者友好。我们的模板和文档使您即使不是 AI 或云基础设施专家也能轻松入门。"
+        "title": "需要高级技术能力吗？",
+        "description": "不需要。平台提供直观的界面与示例提示词，新手也能快速上手；进阶用户可结合 ControlNet、LoRA 提升一致性与细节。"
       },
       {
-        "title": "我可以用 ShipAny 构建什么类型的 AI SaaS？",
-        "description": "ShipAny 支持广泛的 AI 应用，从内容生成到数据分析工具。我们的模板涵盖流行用例，如 AI 聊天机器人、内容生成器、图像处理应用等。"
+        "title": "支持哪些设备与分辨率？",
+        "description": "支持手机竖屏（如 1290×2796）、桌面 4K（3840×2160）以及自定义尺寸。生成后可一键导出或批量下载。"
       },
       {
-        "title": "使用 ShipAny 通常需要多长时间才能启动？",
-        "description": "使用 ShipAny，您可以在几小时内完成工作原型，并在几小时内完成生产就绪的应用。我们的一键部署和预配置基础设施显著缩短了传统的数月开发周期。"
+        "title": "如何保证生成质量？",
+        "description": "我们提供结构化提示词模板、负面提示词、Refiner/超分与分块渲染建议，并支持 ControlNet 固定构图与姿态。"
       },
       {
-        "title": "ShipAny 的基础设施包括什么？",
-        "description": "ShipAny 提供完整的基础设施栈，包括身份验证、数据库设置、API 集成、支付处理和可扩展的云部署。一切都按照行业最佳实践预先配置。"
+        "title": "可以自定义风格吗？",
+        "description": "可以。支持选择预设风格（极简/赛博/动漫/风景等），也可加载自定义 LoRA 与参考图，实现品牌化风格。"
       },
       {
-        "title": "我可以自定义模板以匹配我的品牌吗？",
-        "description": "当然可以！所有 ShipAny 模板都完全可定制。您可以修改设计、功能和功能性以匹配您的品牌标识和特定业务需求，同时保持强大的底层基础设施。"
+        "title": "生成的壁纸可以商用吗？",
+        "description": "请依据所选套餐与具体授权说明。专业版支持更高分辨率与更宽松的使用范围，具体以平台条款为准。"
       }
     ]
   },
   "cta": {
     "name": "cta",
-    "title": "启动您的第一个 AI SaaS 创业项目",
-    "description": "从这里开始，使用 ShipAny 启动。",
+    "title": "开始你的 AI 壁纸创作",
+    "description": "立即体验专业AI生成壁纸平台，快速生成属于你的壁纸。",
     "buttons": [
       {
-        "title": "获取 ShipAny",
-        "url": "https://shipany.ai",
-        "target": "_blank",
+        "title": "开始创作",
+        "url": "/auth/signin",
+        "target": "_self",
         "icon": "GoArrowUpRight"
       },
       {
-        "title": "阅读文档",
-        "url": "https://docs.shipany.ai",
-        "target": "_blank",
+        "title": "浏览博客",
+        "url": "/zh/posts",
+        "target": "_self",
         "variant": "outline"
       }
     ]
@@ -592,15 +579,12 @@
   "footer": {
     "name": "footer",
     "brand": {
-      "title": "ShipAny",
-      "description": "ShipAny 是一个用于构建 AI SaaS 创业项目的 NextJS 模板。通过丰富的模板和组件快速启动。",
-      "logo": {
-        "src": "/logo.png",
-        "alt": "ShipAny"
-      },
+      "title": "AI壁纸工坊",
+      "description": "专业AI生成壁纸平台：多风格、多尺寸与4K高清输出。",
+      "logo": { "src": "/logo.png", "alt": "AI壁纸工坊" },
       "url": "/"
     },
-    "copyright": "© 2025 • ShipAny 保留所有权利。",
+    "copyright": "©2023 AI壁纸生成平台",
     "nav": {
       "items": [
         {
@@ -626,21 +610,8 @@
         {
           "title": "资源",
           "children": [
-            {
-              "title": "文档",
-              "url": "https://docs.shipany.ai",
-              "target": "_blank"
-            },
-            {
-              "title": "组件",
-              "url": "https://shipany.ai/components",
-              "target": "_blank"
-            },
-            {
-              "title": "模板",
-              "url": "https://shipany.ai/templates",
-              "target": "_blank"
-            }
+            { "title": "博客", "url": "/zh/posts", "target": "_self" },
+            { "title": "生成壁纸", "url": "/", "target": "_self" }
           ]
         },
         {
@@ -665,34 +636,7 @@
         }
       ]
     },
-    "social": {
-      "items": [
-        {
-          "title": "X",
-          "icon": "RiTwitterXFill",
-          "url": "https://x.com/shipanyai",
-          "target": "_blank"
-        },
-        {
-          "title": "Github",
-          "icon": "RiGithubFill",
-          "url": "https://github.com/shipanyai",
-          "target": "_blank"
-        },
-        {
-          "title": "Discord",
-          "icon": "RiDiscordFill",
-          "url": "https://discord.gg/HQNnrzjZQS",
-          "target": "_blank"
-        },
-        {
-          "title": "邮箱",
-          "icon": "RiMailLine",
-          "url": "mailto:support@shipany.ai",
-          "target": "_self"
-        }
-      ]
-    },
+    "social": { "items": [] },
     "agreement": {
       "items": [
         {

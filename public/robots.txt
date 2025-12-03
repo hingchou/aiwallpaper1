@@ -1,4 +1,6 @@
 User-agent: *
 Disallow: /*?*q=
-Disallow: /privacy-policy
-Disallow: /terms-of-service
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /

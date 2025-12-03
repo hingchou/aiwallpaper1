@@ -1,4 +1,5 @@
 import { PostStatus, findPostBySlug } from "@/models/post";
+import { findStaticPost } from "@/lib/staticPosts";
 
 import BlogDetail from "@/components/blocks/blog-detail";
 import Empty from "@/components/blocks/empty";
@@ -11,7 +12,8 @@ export async function generateMetadata({
 }) {
   const t = await getTranslations();
 
-  const post = await findPostBySlug(params.slug, params.locale);
+  const post = (await findPostBySlug(params.slug, params.locale)) ||
+    findStaticPost(params.locale, params.slug);
 
   let canonicalUrl = `${process.env.NEXT_PUBLIC_WEB_URL}/posts/${params.slug}`;
 
@@ -33,9 +35,10 @@ export default async function ({
 }: {
   params: { locale: string; slug: string };
 }) {
-  const post = await findPostBySlug(params.slug, params.locale);
+  const post = (await findPostBySlug(params.slug, params.locale)) ||
+    findStaticPost(params.locale, params.slug);
 
-  if (!post || post.status !== PostStatus.Online) {
+  if (!post || ("status" in post && post.status !== PostStatus.Online)) {
     return <Empty message="Post not found" />;
   }
 

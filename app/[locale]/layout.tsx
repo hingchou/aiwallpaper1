@@ -1,4 +1,5 @@
 import "@/app/globals.css";
+import Script from "next/script";
 import { Inter as FontSans } from "next/font/google";
 import { Metadata } from "next";
 import { NextAuthSessionProvider } from "@/auth/session";
@@ -37,9 +38,25 @@ export default function RootLayout({
   params: { locale: string };
 }>) {
   const messages = useMessages();
+  const adsenseClientId = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID;
+  const enableAdsense =
+    (process.env.NODE_ENV === "production" ||
+      process.env.NEXT_PUBLIC_ENABLE_ADSENSE_DEV === "true") &&
+    !!adsenseClientId;
 
   return (
     <html lang={locale} suppressHydrationWarning>
+      <head>
+        {enableAdsense && (
+          <Script
+            id="adsense-script"
+            strategy="beforeInteractive"
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
+            crossOrigin="anonymous"
+          />
+        )}
+      </head>
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased overflow-x-hidden",

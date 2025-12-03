@@ -1,4 +1,5 @@
 import "@/app/globals.css";
+import Script from "next/script";
 
 import { MdOutlineHome } from "react-icons/md";
 import { Metadata } from "next";
@@ -23,8 +24,24 @@ export default function LegalLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const adsenseClientId = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID;
+  const enableAdsense =
+    (process.env.NODE_ENV === "production" ||
+      process.env.NEXT_PUBLIC_ENABLE_ADSENSE_DEV === "true") &&
+    !!adsenseClientId;
   return (
     <html lang="en">
+      <head>
+        {enableAdsense && (
+          <Script
+            id="adsense-script"
+            strategy="beforeInteractive"
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
+            crossOrigin="anonymous"
+          />
+        )}
+      </head>
       <body>
         <div>
           <a
