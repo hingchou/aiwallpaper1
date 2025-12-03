@@ -34,9 +34,8 @@ export default function LandingPage({
     fetchData();
   }, [locale]);
 
-  const handleGenerate = (description: string, imageUrl: string) => {
-    setGeneratedImage(imageUrl);
-    // 可以在这里添加其他逻辑，如保存到历史记录等
+  const handleGenerate = (description: string) => {
+    // 可在此记录生成描述或触发埋点
   };
 
   if (!page)

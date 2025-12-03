@@ -6,9 +6,13 @@ import { auth } from "@/auth";
 import { updateCreditForOrder } from "@/services/credit";
 import { findOrderBySessionId } from "@/models/order";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2023-10-16',
-});
+function getStripe() {
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) {
+    throw new Error("Stripe secret key not configured");
+  }
+  return new Stripe(key);
+}
 
 export default async function PaySuccessPage({ 
   params 
@@ -36,6 +40,7 @@ export default async function PaySuccessPage({
     if (order.status === "created") {
       try {
         // 获取Stripe会话信息
+        const stripe = getStripe();
         const checkoutSession = await stripe.checkout.sessions.retrieve(session_id);
         
         if (checkoutSession && checkoutSession.payment_status === 'paid') {
