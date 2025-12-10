@@ -1,4 +1,7 @@
-import { CreditsAmount, decreaseCredits } from "@/services/credit";
+import {
+  CreditsAmount,
+  decreaseCredits,
+} from "@/services/credit";
 import { CreditsTransType } from "@/types/credit";
 import { respData, respErr } from "@/lib/resp";
 

@@ -245,6 +245,3 @@ export async function findOrderBySessionId(session_id: string): Promise<Order | 
   
   return data;
 }
-
-// alias for route import compatibility
-export const getOrderBySessionId = findOrderBySessionId;

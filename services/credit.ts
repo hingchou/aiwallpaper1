@@ -113,13 +113,13 @@ export async function increaseCredits({
     const new_credit: Credit = {
       trans_no: getSnowId(),
       created_at: getIsoTimestr(),
-      user_uuid,
-      trans_type,
-      credits,
+      user_uuid: user_uuid,
+      trans_type: trans_type,
+      credits: credits,
       order_no: "",
       expired_at: expired_at.toISOString(),
     };
-    return await insertCredit(new_credit);
+    await insertCredit(new_credit);
   } catch (error) {
     console.error("Increase credits failed:", error);
     throw error;
